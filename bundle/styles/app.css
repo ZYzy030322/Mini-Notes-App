@@ -1,0 +1,220 @@
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: #f5f5f5;
+  color: #333;
+  line-height: 1.6;
+}
+
+#app {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.header h1 {
+  font-size: 24px;
+  font-weight: 600;
+  color: #1a1a1a;
+}
+
+/* ── 输入区 ── */
+.note-input-section {
+  margin-bottom: 24px;
+}
+
+.note-input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 15px;
+  font-family: inherit;
+  resize: vertical;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.note-input:focus {
+  border-color: #4a90d9;
+  box-shadow: 0 0 0 2px rgba(74, 144, 217, 0.15);
+}
+
+.note-input::placeholder {
+  color: #aaa;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 20px;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s, opacity 0.2s;
+}
+
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.btn-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.btn-primary {
+  background: #4a90d9;
+  color: #fff;
+}
+
+.btn-secondary {
+  background: #e8e8e8;
+  color: #555;
+}
+
+.btn-secondary:hover {
+  background: #ddd;
+}
+
+.btn-primary:not(:disabled):hover {
+  background: #3a7bc8;
+}
+
+.btn-danger {
+  background: transparent;
+  color: #e55;
+  padding: 4px 8px;
+  font-size: 13px;
+}
+
+.btn-danger:hover {
+  background: #fef0f0;
+}
+
+/* ── 列表区 ── */
+.section-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.section-header h2 {
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.note-count {
+  font-size: 13px;
+  color: #999;
+}
+
+.note-list {
+  list-style: none;
+}
+
+.note-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 16px;
+  background: #fff;
+  border-radius: 8px;
+  margin-bottom: 8px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+  animation: fadeIn 0.25s ease;
+}
+
+.note-item-index {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f0f4ff;
+  color: #4a90d9;
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: 600;
+  margin-top: 2px;
+}
+
+.note-item-content {
+  flex: 1;
+  font-size: 15px;
+  word-break: break-word;
+}
+
+.note-item-delete {
+  flex-shrink: 0;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.note-item:hover .note-item-delete {
+  opacity: 1;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0);   }
+}
+
+/* ── 总结区 ── */
+.summary-section {
+  margin-bottom: 24px;
+  padding: 12px 16px;
+  background: #fffbe6;
+  border: 1px solid #ffe58f;
+  border-radius: 8px;
+}
+
+.summary-section.hidden {
+  display: none;
+}
+
+.summary-text {
+  font-size: 14px;
+  color: #8c6e00;
+  line-height: 1.6;
+}
+
+/* ── 空状态 ── */
+.empty-state {
+  text-align: center;
+  color: #aaa;
+  font-size: 14px;
+  padding: 32px 0;
+}
+
+.empty-state.hidden {
+  display: none;
+}
+
+/* ── 响应式 ── */
+@media (max-width: 480px) {
+  #app {
+    padding: 16px 12px 32px;
+  }
+
+  .header h1 {
+    font-size: 20px;
+  }
+}

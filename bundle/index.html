@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mini Notes</title>
+  <link rel="stylesheet" href="styles/app.css">
+</head>
+<body>
+  <div id="app">
+    <header class="header">
+      <h1>Mini Notes</h1>
+    </header>
+
+    <main class="main">
+      <section class="note-input-section">
+        <textarea
+          id="note-input"
+          class="note-input"
+          placeholder="写点什么..."
+          rows="3"
+          maxlength="500"
+        ></textarea>
+        <div class="btn-row">
+          <button id="save-btn" class="btn btn-primary" disabled>保存</button>
+          <button id="summarize-btn" class="btn btn-secondary">总结</button>
+        </div>
+      </section>
+
+      <section id="summary-section" class="summary-section hidden">
+        <p id="summary-text" class="summary-text"></p>
+      </section>
+
+      <section class="note-list-section">
+        <div class="section-header">
+          <h2>笔记列表</h2>
+          <span id="note-count" class="note-count">0 条笔记</span>
+        </div>
+        <ul id="note-list" class="note-list"></ul>
+        <p id="empty-state" class="empty-state">还没有笔记，在上方输入并保存吧。</p>
+      </section>
+    </main>
+  </div>
+
+  <script src="/static/anna-apps/_sdk/0.1.0/index.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>

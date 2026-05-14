@@ -1,0 +1,3 @@
+[console_scripts]
+summarize-tool = summarize_tool:main
+tool-dev-focus-flow = focus_flow_plugin:main
