@@ -138,6 +138,8 @@ echo '{"jsonrpc":"2.0","id":3,"method":"invoke","params":{"arguments":{"notes":[
   }
 }
 ```
+## 数据流示例：
+用户在 bundle 界面点击"总结" → `app.js` 调用 `anna.tools.invoke({ tool_id: 'summarize-tool', ...})` → Runtime 将请求转为 JSON-RPC 发给 `summarize_tool.py` 的 stdin → Python 处理后将结果写回 stdout → Runtime 将结果返回给前端。
 
 ## 启动开发服务器
 
@@ -164,6 +166,9 @@ uv python pin 3.12
 uv python install 3.12
 uv python pin 3.12
 ```
+
+
+
 
 ## bundle / manifest / executas 三者关系
 
@@ -194,6 +199,8 @@ uv python pin 3.12
 └─────────────────────────────────────────────────────────┘
 ```
 
+**数据流示例**：用户在 bundle 界面点击"总结" → `app.js` 调用 `anna.tools.invoke({ tool_id: 'summarize-tool', ...})` → Runtime 将请求转为 JSON-RPC 发给 `summarize_tool.py` 的 stdin → Python 处理后将结果写回 stdout → Runtime 将结果返回给前端。
+
 ### bundle（前端）
 
 - 应用的用户界面，是一个**静态 SPA**（`static-spa` 格式）。
@@ -219,5 +226,4 @@ uv python pin 3.12
   - **`tool-dev-focus-flow`**：提供 `ping` 健康检查方法。
   - **`summarize-tool`**：对笔记列表做关键词分类并生成中文总结。
 
-**数据流示例**：用户在 bundle 界面点击"总结" → `app.js` 调用 `anna.tools.invoke({ tool_id: 'summarize-tool', ...})` → Runtime 将请求转为 JSON-RPC 发给 `summarize_tool.py` 的 stdin → Python 处理后将结果写回 stdout → Runtime 将结果返回给前端。
 
